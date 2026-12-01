@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asif Iqbal</title>
+<meta name="description" content="Asif Iqbal's portfolio: projects, skills, and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a0b2e;
+  --bg2:#2a1245;
+  --ember:#ff6a3d;
+  --pink:#ff3d81;
+  --gold:#ffc857;
+  --teal:#2ee6c5;
+  --text:#fff4ea;
+  --muted:#c9b8dd;
+  --display:'Syne','Trebuchet MS',sans-serif;
+  --body:'DM Sans','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem 1.5rem 4rem;
+  background:radial-gradient(ellipse at 20% 110%,rgba(255,106,61,.45),transparent 55%),
+             radial-gradient(ellipse at 90% 0%,rgba(255,61,129,.35),transparent 50%),var(--bg);}
+#embers{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;max-width:1000px;margin:0 auto;width:100%;pointer-events:none}
+.hero-inner a{pointer-events:auto}
+.hello{color:var(--gold);font-weight:500;margin-bottom:.5rem}
+h1{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.03em;font-size:clamp(3.4rem,17vw,9.5rem);
+  background:linear-gradient(100deg,var(--gold),var(--ember),var(--pink),var(--teal),var(--gold));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.tag{max-width:32rem;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.2rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:500;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.fill{background:linear-gradient(90deg,var(--ember),var(--pink));color:#fff}
+.btn.line{border:2px solid var(--teal);color:var(--teal)}
+
+section{padding:5rem 1.5rem}
+.wrap{max-width:1000px;margin:0 auto}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.02em;margin-bottom:1.5rem}
+.about{background:var(--bg2);clip-path:polygon(0 3rem,100% 0,100% calc(100% - 3rem),0 100%);padding:8rem 1.5rem}
+.about p{max-width:40rem;color:var(--muted);margin-bottom:1rem}
+.about p:first-of-type{color:var(--text);font-size:1.25rem}
+
+.chips{display:flex;flex-wrap:wrap;gap:.8rem}
+.chip{padding:.6rem 1.2rem;border-radius:999px;font-weight:500;color:#1a0b2e;animation:bob 4s ease-in-out infinite}
+.chip:nth-child(4n+1){background:var(--gold)}
+.chip:nth-child(4n+2){background:var(--teal);animation-delay:-1s}
+.chip:nth-child(4n+3){background:var(--pink);animation-delay:-2s}
+.chip:nth-child(4n){background:var(--ember);animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+.proj{display:grid;grid-template-columns:1fr;gap:.4rem;padding:1.6rem 1.2rem;border-radius:1.2rem;text-decoration:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.05),transparent);border-left:6px solid var(--c);margin-bottom:1.1rem;transition:background .25s,padding-left .25s}
+.proj:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),transparent);padding-left:2rem}
+.proj h3{font-family:var(--display);font-size:1.6rem;color:var(--c)}
+.proj p{color:var(--muted)}
+.proj small{color:var(--text);opacity:.8}
+
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(46,230,197,.25),transparent 60%)}
+.contact p{color:var(--muted);margin-bottom:2rem}
+.links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.links a{color:var(--gold);text-underline-offset:4px}
+footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){
+  h1,.chip{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="hello">Hi, I’m</p>
+    <h1>Asif Iqbal</h1>
+    <p class="tag">I design and build bright, memorable websites that people enjoy using.</p>
+    <div class="btns">
+      <a class="btn fill" href="#work">See my work</a>
+      <a class="btn line" href="#contact">Say hello</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p>I’m Asif, and I love turning ideas into clean, colourful websites.</p>
+    <p>I care about simple layouts, fast pages, and details that make people smile. Every project is a chance to learn something new.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I use</h2>
+    <div class="chips">
+      <span class="chip">HTML</span>
+      <span class="chip">CSS</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Responsive design</span>
+      <span class="chip">Git &amp; GitHub</span>
+      <span class="chip">UI design</span>
+      <span class="chip">Problem solving</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>My work</h2>
+    <a class="proj" style="--c:var(--gold)" href="#">
+      <h3>Project One</h3>
+      <p>A short sentence about what you built and why it matters.</p>
+      <small>HTML, CSS, JavaScript</small>
+    </a>
+    <a class="proj" style="--c:var(--pink)" href="#">
+      <h3>Project Two</h3>
+      <p>A short sentence about what you built and why it matters.</p>
+      <small>Design, Responsive</small>
+    </a>
+    <a class="proj" style="--c:var(--teal)" href="#">
+      <h3>Project Three</h3>
+      <p>A short sentence about what you built and why it matters.</p>
+      <small>Your tools here</small>
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p>Have an idea or a project? Send me a message.</p>
+    <a class="btn fill" href="mailto:yourname@email.com">Email me</a>
+    <div class="links">
+      <a href="https://github.com/asifiqbal84-ai">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Asif Iqbal</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+(function(){
+  var c = document.getElementById('embers'), x = c.getContext('2d');
+  var W, H, pts = [], mouse = {x:-999, y:-999};
+  var cols = ['#ffc857','#ff6a3d','#ff3d81','#2ee6c5'];
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function size(){
+    W = c.width = c.offsetWidth;
+    H = c.height = c.offsetHeight;
+  }
+  function spark(fresh){
+    return {
+      x: Math.random()*W,
+      y: fresh ? Math.random()*H : H + 10,
+      r: Math.random()*2.6 + .6,
+      v: Math.random()*.7 + .25,
+      d: Math.random()*Math.PI*2,
+      col: cols[Math.floor(Math.random()*cols.length)]
+    };
+  }
+  function init(){
+    size();
+    var n = Math.min(110, Math.floor(W/9));
+    pts = [];
+    for(var i=0;i<n;i++) pts.push(spark(true));
+  }
+  function move(e){
+    var r = c.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    mouse.x = p.clientX - r.left;
+    mouse.y = p.clientY - r.top;
+  }
+  window.addEventListener('mousemove', move);
+  window.addEventListener('touchmove', move, {passive:true});
+  window.addEventListener('touchstart', move, {passive:true});
+  window.addEventListener('resize', init);
+
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p = pts[i];
+      p.d += .02;
+      p.x += Math.sin(p.d)*.5;
+      p.y -= p.v;
+      var dx = mouse.x - p.x, dy = mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 160){ p.x += dx*.02; p.y += dy*.02; }
+      if(p.y < -10){ pts[i] = spark(false); continue; }
+      x.beginPath();
+      x.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      x.fillStyle = p.col;
+      x.shadowColor = p.col;
+      x.shadowBlur = 14;
+      x.globalAlpha = .85;
+      x.fill();
+    }
+    x.globalAlpha = 1;
+    if(!calm) requestAnimationFrame(draw);
+  }
+  init();
+  draw();
+})();
+</script>
+</body>
+</html>
